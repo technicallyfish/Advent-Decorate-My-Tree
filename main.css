@@ -1,8 +1,13 @@
+@font-face {
+    font-family: 'WinterDraw';
+    src: url('winter-draw-font/WinterDraw-OGDv3.otf') format('opentype');
+}
+
 body {
     background: #0d1b2e;
     color: white;
     text-align: center;
-    font-family: cursive;
+    font-family: 'WinterDraw', cursive;
     font-size: min(18px);
     padding: 16px;
     min-height: 100vh;
