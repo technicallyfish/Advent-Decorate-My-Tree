@@ -10,7 +10,9 @@
         <h1>Leave a fish... to make a wish</h1>
         <p id="count">0 wishes</p>
         <p id="hint" hidden>tap the tree where you want your gift!</p>
+        <div id="tree">
         <img id="treeImg" src="tree.png" alt="snow-covered aspen tree">
+        </div>
         <br>
         <button id="hangButton">leave a fish</button>
         <button id="cancelButton" class="outline" hidden>cancel :[</button>
@@ -21,8 +23,8 @@
         
                 <p>Pick a fish:</p>
                 <div id="picker">
-                    <label><input type="radio" name="gift" value="wish_fish.png" checked><img src="wish_fish.png" alt="default fish"></label>
-                    <label><input type="radio" name="gift" value="wish_jellyfish.png"><img src="wish_jellyfish.png" alt="jellyfish"></label>
+                    <label><input type="radio" name="gift" value="gift1.png" checked><img src="gift1.png" alt="default fish"></label>
+                    <label><input type="radio" name="gift" value="gift2.png"><img src="gift2.png" alt="jellyfish"></label>
                     <label><input type="radio" name="gift" value="gift3.png"><img src="gift3.png" alt="Gift 3"></label>
                 </div>
                 
@@ -45,7 +47,7 @@
             <p id="readName" class="note"></p>
             <button id="closeButton" class="outline">close</button>
         </dialog>
-        
+
         <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
         <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
         <script src="script.js"></script>
