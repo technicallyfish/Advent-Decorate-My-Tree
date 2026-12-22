@@ -52,6 +52,19 @@ button {
     border-radius: 5px;
 }
 
+.columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -93,7 +106,7 @@ button {
 }
 
 #picker {
-    display: flex;
+    display: center;
     flex-wrap: wrap;
     gap: 8px;
 }
@@ -114,7 +127,7 @@ button {
 }
 
 #picker input:checked + img {
-    border-color: green;
+    border-color: #459c85;
     background: #e5f3e9;
 }
 

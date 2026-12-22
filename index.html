@@ -29,13 +29,18 @@
                     <label><input type="radio" name="gift" value="gift4.png"><img src="gift4.png" alt="Gift 4"></label>
                 </div>
                 
-                <label for="nameInput">your name</label>
-                <input id="nameInput" type="text" maxlength="30" required>
+                <div class="columns">
+                    <div class="group">
+                        <label for="nameInput">your name</label>
+                        <input id="nameInput" type="text" maxlength="30" required>
+                    </div>
+                    <div class="group">
+                        <label for="messageInput">your message</label>
+                        <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+                    </div>
+                </div>
         
-                <label for="messageInput">your message</label>
-                <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
-        
-                <p class="note">everyone who visits this page can read your message :]</p>
+                <p class="note">note: everyone who visits this page can read your wish :]</p>
         
                 <button type="submit">hang gift on tree :D</button>
                 <button type="button" id="formCancel" class="outline">cancel</button>
