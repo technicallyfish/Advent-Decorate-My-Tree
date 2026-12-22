@@ -3,15 +3,50 @@
     src: url('winter-draw-font/WinterDraw-OGDv3.otf') format('opentype');
 }
 
+@font-face {
+    font-family: 'chicalo';
+    src: url('chicalo-font/Chicalo-ZpdvB.otf') format('opentype');
+}
+
+html {
+    min-height: 100%;
+}
+
 body {
+    position: relative;
+    margin: 0;
     background: #558AB9;
-    background-image: linear-gradient(#558AB9, #71a3c7, #71bdcb, #8fd4c2, #bbe8a6, #ece578);
-    color: white;
+    background-image: url(clouds.png), linear-gradient(#558AB9, #71a3c7, #71bdcb, #8fd4c2, #bbe8a6, #ece578);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    /* color: #081024 2c3e5f; */
+    color: #2c3e5f;
     text-align: center;
     font-family: 'WinterDraw', cursive;
-    font-size: min(18px);
-    padding: 16px;
+    font-size: min(25px);
+    padding: 20px;
     min-height: 100vh;
+}
+
+h1 {
+    font-size: 100px;
+    margin: 0;
+}
+
+h1, h2 {
+    font-family: 'chicalo', cursive;
+    color: #2c3e5f;
+}
+
+p, label {
+    color: #2c3e5f;
+}
+
+button {
+    color: #2c3e5f;
+    font-family: 'WinterDraw', cursive;
 }
 
 * {
@@ -78,4 +113,90 @@ body {
 #picker input:checked + img {
     border-color: green;
     background: #e5f3e9;
+}
+
+dialog {
+    border: none;
+    border-radius: 20px;
+}
+
+.snow-stage {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* code from pure css */
+/* each flake is a column as tall as the stage; the dot rides on top of it */
+.flake {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--size);
+  pointer-events: none;
+  animation: fs-fall linear infinite;
+  animation-duration: calc(var(--fall) * var(--speed) * var(--pace, 1));
+  animation-delay: calc(var(--fall) * var(--speed) * var(--pace, 1) * var(--start) * -1);
+}
+
+/* the visible flake, which sways on its own clock */
+.flake::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: var(--glow, 1);
+  animation: fs-sway ease-in-out infinite alternate;
+  animation-duration: var(--sway);
+  animation-delay: calc(var(--sway) * var(--start) * -2);
+}
+
+/* depth: every third flake is far, middle or near */
+.flake:nth-child(3n+1) { --size: 3px; --glow: .6;  --fall: 15s;   --sway: 4.2s; }
+.flake:nth-child(3n+2) { --size: 5px; --glow: .85; --fall: 10.5s; --sway: 3.4s; }
+.flake:nth-child(3n)   { --size: 8px; --glow: 1;   --fall: 7.5s;  --sway: 2.7s; }
+
+/* ten columns across */
+.flake:nth-child(10n+1) { left: 3%; }
+.flake:nth-child(10n+2) { left: 13%; }
+.flake:nth-child(10n+3) { left: 22%; }
+.flake:nth-child(10n+4) { left: 32%; }
+.flake:nth-child(10n+5) { left: 41%; }
+.flake:nth-child(10n+6) { left: 51%; }
+.flake:nth-child(10n+7) { left: 60%; }
+.flake:nth-child(10n+8) { left: 70%; }
+.flake:nth-child(10n+9) { left: 79%; }
+.flake:nth-child(10n)   { left: 89%; }
+
+/* a speed and a small nudge, every fourth flake */
+.flake:nth-child(4n+1) { --speed: 1; }
+.flake:nth-child(4n+2) { --speed: 1.17; margin-left: 3%; }
+.flake:nth-child(4n+3) { --speed: .88;  margin-left: -2%; }
+.flake:nth-child(4n)   { --speed: 1.08; margin-left: 5%; }
+
+/* where in its fall each flake starts, every seventh */
+.flake:nth-child(7n+1) { --start: .05; }
+.flake:nth-child(7n+2) { --start: .62; }
+.flake:nth-child(7n+3) { --start: .31; }
+.flake:nth-child(7n+4) { --start: .87; }
+.flake:nth-child(7n+5) { --start: .44; }
+.flake:nth-child(7n+6) { --start: .18; }
+.flake:nth-child(7n)   { --start: .73; }
+
+/* fading at both ends hides the clip line when the stage has no edge */
+@keyframes fs-fall {
+  from { transform: translateY(0); opacity: 0; }
+  10%  { opacity: 1; }
+  88%  { opacity: 1; }
+  to   { transform: translateY(calc(100% + 12px)); opacity: 0; }
+}
+
+@keyframes fs-sway {
+  from { transform: translateX(-160%); }
+  to   { transform: translateX(160%); }
 }
