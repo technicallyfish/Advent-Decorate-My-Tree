@@ -47,6 +47,9 @@ p, label {
 button {
     color: #2c3e5f;
     font-family: 'WinterDraw', cursive;
+    border-width: 5px;
+    border-color: #2c3e5f;
+    border-radius: 5px;
 }
 
 * {
@@ -77,7 +80,7 @@ button {
 
 .gift {
     position: absolute;
-    width: 10%;
+    width: auto;
     transform: translate(-50%, -50%);
 }
  
@@ -118,6 +121,12 @@ button {
 dialog {
     border: none;
     border-radius: 20px;
+}
+
+input, textarea {
+    border-width: 5px;
+    border-color: #2c3e5f;
+    border-radius: 5px;
 }
 
 .snow-stage {
